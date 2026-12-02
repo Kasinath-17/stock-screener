@@ -23,17 +23,17 @@ st.set_page_config(page_title="Pulse Â· India + US Stock Screener", page_icon="ð
 # --------------------------------------------------------------------------------------
 # Look & feel - futuristic dark: black ground, purple light beam, frosted-glass cards
 # --------------------------------------------------------------------------------------
-UP, DOWN, VIOLET, INDIGO, MUTE = "#6fcfa6", "#e88a97", "#a99ee6", "#a99ee6", "#8f8b99"
+UP, DOWN, VIOLET, INDIGO, MUTE = "#6fcfa6", "#e88a97", "#a78bfa", "#a78bfa", "#8f8b99"
 CHAMPAGNE = "#d9c9a3"
 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,300&display=swap');
-:root{--bg:#09090b;--ink:#ecebf0;--mute:#8f8b99;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--accent:#a99ee6;--up:#6fcfa6;--down:#e88a97}
+:root{--bg:#09090b;--ink:#ecebf0;--mute:#8f8b99;--line:rgba(196,181,253,.12);--line2:rgba(196,181,253,.24);--accent:#a99ee6;--up:#6fcfa6;--down:#e88a97}
 html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:'Literata',Georgia,serif;font-weight:300}
-.stApp{background:radial-gradient(1000px 460px at 50% -12%,rgba(140,120,220,.16),transparent 65%),#09090b}
+.stApp{background:radial-gradient(1000px 500px at 50% -12%,rgba(139,92,246,.30),transparent 64%),radial-gradient(700px 480px at 105% 30%,rgba(168,85,247,.08),transparent 60%),radial-gradient(700px 520px at -5% 75%,rgba(109,40,217,.09),transparent 60%),#08070b}
 .stApp::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+ background-image:linear-gradient(rgba(167,139,250,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.045) 1px,transparent 1px);
  background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 65% 45% at 50% 0%,#000 0%,transparent 80%);mask-image:radial-gradient(ellipse 65% 45% at 50% 0%,#000 0%,transparent 80%)}
 header[data-testid="stHeader"]{background:transparent}
 .block-container{padding-top:2.2rem;max-width:1320px}
@@ -41,24 +41,24 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 
 /* glass card - neutral graphite */
 .glass{position:relative;border-radius:18px;border:1px solid var(--line);
- background:linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.015) 100%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -32px rgba(0,0,0,.9);
+ background:linear-gradient(170deg,rgba(139,92,246,.10) 0%,rgba(255,255,255,.025) 45%,rgba(255,255,255,.012) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -30px rgba(91,33,182,.45);
  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
 .glass::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+ background:linear-gradient(90deg,transparent,rgba(216,204,255,.55),transparent)}
 
 /* hero */
 .hero{position:relative;text-align:center;padding:30px 12px 34px}
 .hero .beam{position:absolute;left:50%;top:-80px;width:min(520px,90%);height:240px;transform:translateX(-50%);
- background:radial-gradient(ellipse at 50% 0%,rgba(190,180,235,.22),rgba(140,120,220,.06) 50%,transparent 75%);filter:blur(12px);pointer-events:none}
+ background:radial-gradient(ellipse at 50% 0%,rgba(192,132,252,.38),rgba(139,92,246,.12) 48%,transparent 74%);filter:blur(12px);pointer-events:none}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;color:#cfccd6;
- border:1px solid var(--line2);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+ border:1px solid var(--line2);background:rgba(139,92,246,.07);backdrop-filter:blur(10px)}
 .dot{width:7px;height:7px;border-radius:50%;background:#55525e;display:inline-block}
 .dot.on{background:var(--up);box-shadow:0 0 8px rgba(111,207,166,.7);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
 .hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.06;margin:20px 0 14px;padding:0;
- background:linear-gradient(180deg,#ffffff 35%,#b9b5c4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+ background:linear-gradient(180deg,#ffffff 35%,#c9bdf5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{position:relative;color:var(--mute);font-size:16.5px;max-width:620px;margin:0 auto}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
 
@@ -81,7 +81,7 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 .kpi{padding:16px 18px}
 .kpi .l{color:var(--mute);font-size:13px}
 .kpi .v{font-family:'Literata',Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-weight:300;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .s{color:var(--mute);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:#b7a9ee;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .sec{font-family:'Literata',Georgia,serif;font-size:24px;font-weight:300;color:var(--ink);margin:26px 0 10px}
 .sub{color:var(--mute);font-size:13.5px;margin:-4px 0 12px}
@@ -92,7 +92,7 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 .nitem a{color:var(--ink)!important;text-decoration:none;font-weight:400;font-size:15.5px;line-height:1.45}
 .nitem a:hover{color:#ffffff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 .nmeta{display:flex;gap:8px;align-items:center;margin-top:7px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:400;color:#d4d1dc;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
+.tag{font-size:11.5px;font-weight:400;color:#ddd3ff;padding:1px 8px;border-radius:999px;background:rgba(139,92,246,.14);border:1px solid var(--line2)}
 
 /* stat list in detail panel */
 .stats{padding:18px 20px}
@@ -104,18 +104,18 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 .row span:last-child{color:var(--ink);font-weight:400;white-space:nowrap}
 
 /* streamlit widgets */
-[data-testid="stSidebar"]{background:#0c0c0f;border-right:1px solid var(--line)}
+[data-testid="stSidebar"]{background:linear-gradient(180deg,#120e1c,#0a090d);border-right:1px solid var(--line)}
 .stTabs [role="tablist"]{gap:4px;padding:5px;border-radius:999px;border:1px solid var(--line)!important;background:rgba(255,255,255,.03);width:fit-content;max-width:100%;overflow-x:auto;box-shadow:none}
 .stTabs [role="tablist"]::after,.stTabs [role="tablist"]::before{display:none}
 .stTabs [role="tab"]{height:38px;padding:0 20px;border-radius:999px!important;background:transparent!important;color:var(--mute);display:flex;align-items:center;border:0!important}
 .stTabs [role="tab"] p{font-size:15px;font-weight:400;margin:0}
 .stTabs [role="tab"]:hover{color:#fff}
-.stTabs [role="tab"][aria-selected="true"]{background:#ecebf0!important;color:#0b0b0e!important}
-.stTabs [role="tab"][aria-selected="true"] p{color:#0b0b0e}
+.stTabs [role="tab"][aria-selected="true"]{background:linear-gradient(135deg,#6d28d9,#a855f7)!important;color:#fff!important;box-shadow:0 6px 20px -6px rgba(168,85,247,.6)}
+.stTabs [role="tab"][aria-selected="true"] p{color:#fff}
 .stTabs .react-aria-SelectionIndicator,.stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none!important}
-.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--ink);font-weight:400;
- background:rgba(255,255,255,.03);box-shadow:none;min-height:44px}
-.stButton>button:hover,.stDownloadButton>button:hover{background:#ecebf0;color:#0b0b0e;border-color:#ecebf0}
+.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(216,204,255,.35);color:#fff;font-weight:400;
+ background:linear-gradient(135deg,#5b21b6,#9333ea);box-shadow:0 10px 26px -14px rgba(168,85,247,.8);min-height:44px}
+.stButton>button:hover,.stDownloadButton>button:hover{filter:brightness(1.15);color:#fff;border-color:#e9d5ff}
 [data-baseweb="tag"]{background:rgba(255,255,255,.07)!important;border:1px solid var(--line2);color:var(--ink)!important}
 [data-baseweb="tag"] span{color:var(--ink)!important}
 [data-testid="stMultiSelectTagsContainer"] [aria-label="Selected values"]>span{background:rgba(255,255,255,.07)!important;border:1px solid var(--line2)!important;color:var(--ink)!important}
@@ -123,7 +123,7 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 [data-baseweb="select"]>div,[data-baseweb="input"]>div{background:rgba(255,255,255,.03)!important;border-color:var(--line)!important;border-radius:12px!important}
 [data-testid="stExpander"] details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
 [data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:16px;overflow:hidden}
-[data-testid="stPlotlyChart"]{border:1px solid var(--line);border-radius:18px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+[data-testid="stPlotlyChart"]{border:1px solid var(--line);border-radius:18px;padding:8px;background:linear-gradient(170deg,rgba(139,92,246,.08),rgba(255,255,255,.01) 50%)}
 .foot{color:#5f5c68;font-size:12.5px;text-align:center;margin:36px 0 10px}
 </style>
 """
@@ -350,16 +350,16 @@ def spark_svg(s: pd.Series, uid) -> str:
     area = f"0,{H} " + line + f" {W},{H}"
     return (f"<svg viewBox='0 0 {W} {H}' preserveAspectRatio='none'>"
             f"<defs><linearGradient id='f{uid}' x1='0' y1='0' x2='0' y2='1'>"
-            f"<stop offset='0' stop-color='#c9c2e8' stop-opacity='.16'/><stop offset='1' stop-color='#c9c2e8' stop-opacity='0'/></linearGradient>"
-            f"<linearGradient id='l{uid}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#77738a'/><stop offset='1' stop-color='#d9d4f2'/></linearGradient>"
+            f"<stop offset='0' stop-color='#a855f7' stop-opacity='.28'/><stop offset='1' stop-color='#a855f7' stop-opacity='0'/></linearGradient>"
+            f"<linearGradient id='l{uid}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#7c6cf0'/><stop offset='1' stop-color='#e19cf5'/></linearGradient>"
             f"<filter id='g{uid}' x='-10%' y='-50%' width='120%' height='200%'><feGaussianBlur stdDeviation='2.2'/></filter></defs>"
             f"<polygon points='{area}' fill='url(#f{uid})'/>"
-            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='3' opacity='.25' filter='url(#g{uid})' vector-effect='non-scaling-stroke'/>"
+            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='3' opacity='.4' filter='url(#g{uid})' vector-effect='non-scaling-stroke'/>"
             f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='1.5' vector-effect='non-scaling-stroke'/></svg>")
 
 
 def style_fig(fig: go.Figure, h: int) -> go.Figure:
-    grid = "rgba(255,255,255,.06)"
+    grid = "rgba(196,181,253,.08)"
     fig.update_layout(
         height=h, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Literata, Georgia, serif", color=MUTE, size=12),
