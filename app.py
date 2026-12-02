@@ -57,8 +57,9 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 .dot.on{background:var(--up);box-shadow:0 0 8px rgba(111,207,166,.7);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
-.hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.06;margin:20px 0 14px;padding:0;
+.hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.18;margin:18px 0 8px;padding:0 0 .14em;overflow:visible;
  background:linear-gradient(180deg,#ffffff 35%,#c9bdf5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 [data-testid="stHeaderActionElements"],.hero h1>span:last-child:empty,.hero h1 a{display:none!important}
 .hero p{position:relative;color:var(--mute);font-size:16.5px;max-width:620px;margin:0 auto}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
 
