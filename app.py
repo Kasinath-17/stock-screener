@@ -6,9 +6,11 @@ Run:  streamlit run app.py
 """
 from __future__ import annotations
 
+import html
 import math
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, time, timezone
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -16,7 +18,114 @@ import plotly.graph_objects as go
 import streamlit as st
 import yfinance as yf
 
-st.set_page_config(page_title="Stock Screener · India + US", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Pulse · India + US Stock Screener", page_icon="🟣", layout="wide")
+
+# --------------------------------------------------------------------------------------
+# Look & feel - futuristic dark: black ground, purple light beam, frosted-glass cards
+# --------------------------------------------------------------------------------------
+UP, DOWN, VIOLET, INDIGO, MUTE = "#34d399", "#fb7185", "#8b5cf6", "#818cf8", "#a59cc4"
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+:root{--bg:#06040b;--ink:#efeaff;--mute:#a59cc4;--line:rgba(167,139,250,.18);--line2:rgba(167,139,250,.35);--violet:#8b5cf6;--up:#34d399;--down:#fb7185}
+html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:'Inter',system-ui,sans-serif}
+.stApp{background:
+ radial-gradient(900px 520px at 50% -8%,rgba(139,92,246,.42),transparent 62%),
+ radial-gradient(700px 480px at 102% 28%,rgba(168,85,247,.14),transparent 60%),
+ radial-gradient(700px 520px at -4% 72%,rgba(91,33,182,.18),transparent 60%),#06040b}
+.stApp::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:linear-gradient(rgba(167,139,250,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.06) 1px,transparent 1px);
+ background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%)}
+header[data-testid="stHeader"]{background:transparent}
+.block-container{padding-top:2.2rem;max-width:1320px}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif!important;letter-spacing:-.01em}
+
+/* glass card */
+.glass{position:relative;border-radius:20px;border:1px solid var(--line);
+ background:linear-gradient(165deg,rgba(139,92,246,.16) 0%,rgba(24,14,46,.62) 42%,rgba(9,6,18,.78) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -28px rgba(124,58,237,.55);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
+.glass::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(196,181,253,.9),transparent)}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:26px 12px 30px}
+.hero .beam{position:absolute;left:50%;top:-70px;width:min(560px,90%);height:260px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at 50% 0%,rgba(192,132,252,.55),rgba(139,92,246,.18) 45%,transparent 72%);filter:blur(10px);pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--ink);
+ border:1px solid var(--line2);background:rgba(20,12,38,.7);backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#6b6488;display:inline-block}
+.dot.on{background:var(--up);box-shadow:0 0 10px var(--up);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.hero h1{position:relative;font-family:'Outfit',sans-serif;font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.04;margin:18px 0 12px;padding:0;
+ background:linear-gradient(180deg,#ffffff 30%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;color:var(--mute);font-size:16.5px;max-width:620px;margin:0 auto}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* index cards */
+.idx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+@media (max-width:900px){.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.idx{padding:16px 18px 10px}
+.idx-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.idx-name{color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idx-val{font-family:'Outfit',sans-serif;font-size:clamp(20px,2.2vw,27px);font-weight:500;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
+.idx svg{display:block;width:100%;height:46px}
+.pill{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.up{color:var(--up);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28)}
+.pill.down{color:var(--down);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.28)}
+.pill.flat{color:var(--mute);background:rgba(165,156,196,.1);border:1px solid var(--line)}
+
+/* kpis */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:4px 0 18px}
+@media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{padding:16px 18px}
+.kpi .l{color:var(--mute);font-size:13px}
+.kpi .v{font-family:'Outfit',sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:#c4b5fd;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sec{font-family:'Outfit',sans-serif;font-size:22px;font-weight:600;color:var(--ink);margin:22px 0 10px}
+.sub{color:var(--mute);font-size:13.5px;margin:-4px 0 12px}
+
+/* news */
+.news{display:flex;flex-direction:column;gap:10px}
+.nitem{padding:14px 16px;border-radius:16px}
+.nitem a{color:var(--ink)!important;text-decoration:none;font-weight:500;font-size:15px;line-height:1.4}
+.nitem a:hover{color:#d8ccff!important}
+.nmeta{display:flex;gap:8px;align-items:center;margin-top:7px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:600;color:#e9d5ff;padding:2px 8px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--line2)}
+
+/* stat list in detail panel */
+.stats{padding:18px 20px}
+.stats h3{margin:0 0 2px;font-size:22px;color:var(--ink);padding:0}
+.stats .meta{color:var(--mute);font-size:13px;margin-bottom:12px}
+.stats .price{font-family:'Outfit',sans-serif;font-size:32px;font-weight:600;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(167,139,250,.12);font-size:14.5px}
+.row span:first-child{color:var(--mute)}
+.row span:last-child{color:var(--ink);font-weight:500;white-space:nowrap}
+
+/* streamlit widgets */
+[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(24,14,46,.92),rgba(8,5,16,.96));border-right:1px solid var(--line)}
+.stTabs [role="tablist"]{gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line)!important;background:rgba(20,12,38,.65);width:fit-content;max-width:100%;overflow-x:auto;box-shadow:none}
+.stTabs [role="tablist"]::after,.stTabs [role="tablist"]::before{display:none}
+.stTabs [role="tab"]{height:40px;padding:0 20px;border-radius:999px!important;background:transparent!important;color:var(--mute);display:flex;align-items:center;border:0!important}
+.stTabs [role="tab"] p{font-size:15px;font-weight:500;margin:0}
+.stTabs [role="tab"]:hover{color:#fff}
+.stTabs [role="tab"][aria-selected="true"]{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:#fff!important;box-shadow:0 0 22px rgba(168,85,247,.55)}
+.stTabs .react-aria-SelectionIndicator,.stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none!important}
+.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(196,181,253,.45);color:#fff;font-weight:500;
+ background:linear-gradient(135deg,#6d28d9,#a855f7);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 10px 28px -10px rgba(168,85,247,.8);min-height:44px}
+.stButton>button:hover,.stDownloadButton>button:hover{filter:brightness(1.12);border-color:#e9d5ff;color:#fff}
+[data-baseweb="tag"]{background:rgba(139,92,246,.28)!important;border:1px solid var(--line2)}
+[data-baseweb="select"]>div,[data-baseweb="input"]>div{background:rgba(20,12,38,.75)!important;border-color:var(--line)!important;border-radius:12px!important}
+[data-testid="stExpander"] details{border:1px solid var(--line);border-radius:16px;background:rgba(20,12,38,.45)}
+[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(124,58,237,.6)}
+[data-testid="stPlotlyChart"]{border:1px solid var(--line);border-radius:20px;padding:8px;background:linear-gradient(165deg,rgba(139,92,246,.10),rgba(9,6,18,.6))}
+.foot{color:#6f6790;font-size:12.5px;text-align:center;margin:36px 0 10px}
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
 
 # --------------------------------------------------------------------------------------
 # Universes  (edit freely - Indian tickers end in .NS for NSE, .BO for BSE)
@@ -52,7 +161,7 @@ INDICES = {
     "Dow Jones": "^DJI",
     "S&P 500": "^GSPC",
     "Nasdaq": "^IXIC",
-    "USD/INR": "INR=X",
+    "USD / INR": "INR=X",
 }
 
 PRESETS = {
@@ -110,8 +219,7 @@ def _parse_news(items) -> list[dict]:
             when = pd.to_datetime(when, utc=True)
         except Exception:
             when = None
-        out.append(dict(title=title, url=url, publisher=pub, time=when,
-                        summary=c.get("summary") or ""))
+        out.append(dict(title=title, url=url, publisher=pub, time=when))
     return out
 
 
@@ -156,7 +264,7 @@ def build_table(tickers: list[str]) -> pd.DataFrame:
         back = lambda d: s.iloc[-d - 1] if len(s) > d else s.iloc[0]
         i = info.get(t, {})
         g = lambda k: i.get(k) if isinstance(i.get(k), (int, float)) else np.nan
-        dma50, dma200 = s.tail(50).mean(), s.tail(200).mean()
+        dma200 = s.tail(200).mean()
         rows.append({
             "Ticker": t.replace(".NS", ""),
             "_yf": t,
@@ -177,7 +285,6 @@ def build_table(tickers: list[str]) -> pd.DataFrame:
             "Net margin %": g("profitMargins") * 100,
             "Mkt cap (bn)": g("marketCap") / 1e9,
             "From 52W high %": pct(last, s.max()),
-            "Above 50DMA": last > dma50,
             "Above 200DMA": last > dma200,
         })
     df = pd.DataFrame(rows)
@@ -190,14 +297,55 @@ def build_table(tickers: list[str]) -> pd.DataFrame:
     return df.sort_values("Growth score", ascending=False).reset_index(drop=True)
 
 
-def sparkline(series: pd.Series, up: bool) -> go.Figure:
-    fig = go.Figure(go.Scatter(y=series.values, mode="lines",
-                               line=dict(width=2, color="#16a34a" if up else "#dc2626"),
-                               fill="tozeroy", fillcolor="rgba(22,163,74,.08)" if up else "rgba(220,38,38,.08)"))
-    lo, hi = series.min(), series.max()
-    fig.update_layout(height=60, margin=dict(l=0, r=0, t=0, b=0), xaxis_visible=False,
-                      yaxis=dict(visible=False, range=[lo - (hi - lo) * .1, hi + (hi - lo) * .1]),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", showlegend=False)
+# --------------------------------------------------------------------------------------
+# UI helpers
+# --------------------------------------------------------------------------------------
+def esc(x) -> str:
+    return html.escape(str(x), quote=True)
+
+
+def html_block(s: str):
+    st.markdown(s, unsafe_allow_html=True)
+
+
+def pill(v, invert=False) -> str:
+    if v is None or pd.isna(v):
+        return "<span class='pill flat'>—</span>"
+    good = (v >= 0) != invert
+    cls = "flat" if abs(v) < 0.005 else ("up" if good else "down")
+    return f"<span class='pill {cls}'>{'+' if v >= 0 else ''}{v:.2f}%</span>"
+
+
+def spark_svg(s: pd.Series, uid) -> str:
+    y = s.dropna().values.astype(float)
+    if len(y) < 2:
+        return ""
+    lo, hi = y.min(), y.max()
+    rng = (hi - lo) or 1
+    W, H = 200, 46
+    pts = [(i * W / (len(y) - 1), H - 4 - (v - lo) / rng * (H - 10)) for i, v in enumerate(y)]
+    line = " ".join(f"{x:.1f},{yy:.1f}" for x, yy in pts)
+    area = f"0,{H} " + line + f" {W},{H}"
+    return (f"<svg viewBox='0 0 {W} {H}' preserveAspectRatio='none'>"
+            f"<defs><linearGradient id='f{uid}' x1='0' y1='0' x2='0' y2='1'>"
+            f"<stop offset='0' stop-color='#a855f7' stop-opacity='.45'/><stop offset='1' stop-color='#a855f7' stop-opacity='0'/></linearGradient>"
+            f"<linearGradient id='l{uid}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#6366f1'/><stop offset='1' stop-color='#e879f9'/></linearGradient>"
+            f"<filter id='g{uid}' x='-10%' y='-50%' width='120%' height='200%'><feGaussianBlur stdDeviation='2.2'/></filter></defs>"
+            f"<polygon points='{area}' fill='url(#f{uid})'/>"
+            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='3' opacity='.55' filter='url(#g{uid})' vector-effect='non-scaling-stroke'/>"
+            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='1.8' vector-effect='non-scaling-stroke'/></svg>")
+
+
+def style_fig(fig: go.Figure, h: int) -> go.Figure:
+    grid = "rgba(167,139,250,.09)"
+    fig.update_layout(
+        height=h, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter, sans-serif", color=MUTE, size=12),
+        margin=dict(l=8, r=8, t=30, b=8), legend=dict(orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)"),
+        hoverlabel=dict(bgcolor="#140c26", bordercolor=VIOLET, font=dict(color="#efeaff", family="Inter")),
+        xaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
+        yaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
+    )
     return fig
 
 
@@ -206,30 +354,39 @@ def ago(ts) -> str:
         return ""
     mins = (pd.Timestamp.now(tz="UTC") - ts).total_seconds() / 60
     if mins < 60:
-        return f"{int(mins)}m ago"
+        return f"{max(int(mins), 1)}m ago"
     if mins < 1440:
         return f"{int(mins // 60)}h ago"
     return f"{int(mins // 1440)}d ago"
 
 
-def show_news(items: list[dict], limit: int = 20, show_ticker=True):
+def news_html(items: list[dict], limit=20, show_ticker=True) -> str:
     if not items:
-        st.info("No news returned right now. Yahoo sometimes rate-limits - try refresh in a minute.")
-        return
+        return ("<div class='glass nitem'><span style='color:#a59cc4'>No news returned right now - "
+                "Yahoo sometimes rate-limits. Try Refresh in a minute.</span></div>")
+    out = []
     for n in items[:limit]:
-        tag = f"`{n['ticker'].replace('.NS', '')}` · " if show_ticker and n.get("ticker") else ""
-        meta = " · ".join(x for x in [n["publisher"], ago(n["time"])] if x)
-        link = f"[{n['title']}]({n['url']})" if n["url"] else n["title"]
-        st.markdown(f"{tag}**{link}**  \n<span style='opacity:.65;font-size:.85em'>{meta}</span>",
-                    unsafe_allow_html=True)
+        tag = f"<span class='tag'>{esc(n['ticker'].replace('.NS', '').lstrip('^'))}</span>" \
+            if show_ticker and n.get("ticker") else ""
+        url = n.get("url") or ""
+        title = f"<a href='{esc(url)}' target='_blank' rel='noopener'>{esc(n['title'])}</a>" \
+            if url.startswith("https://") else f"<span style='color:#efeaff'>{esc(n['title'])}</span>"
+        meta = " · ".join(esc(x) for x in [n["publisher"], ago(n["time"])] if x)
+        out.append(f"<div class='glass nitem'>{title}<div class='nmeta'>{tag}<span>{meta}</span></div></div>")
+    return "<div class='news'>" + "".join(out) + "</div>"
+
+
+def market_open(tz: str, start: time, end: time) -> bool:
+    now = datetime.now(ZoneInfo(tz))
+    return now.weekday() < 5 and start <= now.time() <= end
 
 
 # --------------------------------------------------------------------------------------
 # Sidebar - filters
 # --------------------------------------------------------------------------------------
-st.sidebar.title("📈 Screener filters")
+st.sidebar.markdown("## Filters")
 chosen = st.sidebar.multiselect("Stock universe", list(UNIVERSES), default=list(UNIVERSES))
-extra = st.sidebar.text_input("Add tickers (comma separated)", placeholder="e.g. ZOMATO.NS, IREDA.NS, ARM")
+extra = st.sidebar.text_input("Add tickers (comma separated)", placeholder="e.g. IREDA.NS, ARM, SUZLON.NS")
 
 preset_name = st.sidebar.radio("Preset", list(PRESETS), index=0)
 p = PRESETS[preset_name]
@@ -246,7 +403,7 @@ with st.sidebar.expander("Fine-tune", expanded=True):
                                help="Some stocks (esp. banks) don't report revenue/EPS growth on Yahoo.")
 markets = st.sidebar.multiselect("Market", ["India", "US"], default=["India", "US"])
 
-if st.sidebar.button("🔄 Refresh data", width="stretch"):
+if st.sidebar.button("Refresh data", width="stretch"):
     st.cache_data.clear()
 st.sidebar.caption("Data: Yahoo Finance via yfinance. Prices refresh every 5 min, fundamentals hourly. "
                    "Indian quotes can be delayed ~15 min. Not investment advice.")
@@ -256,24 +413,37 @@ tickers += [t.strip().upper() for t in extra.split(",") if t.strip()]
 tickers = list(dict.fromkeys(tickers))
 
 # --------------------------------------------------------------------------------------
-# Header - indices
+# Hero + index cards
 # --------------------------------------------------------------------------------------
-st.title("India + US Stock Screener")
-idx = load_prices(tuple(INDICES.values()), period="1mo")
-cols = st.columns(4)
-for k, (name, sym) in enumerate(INDICES.items()):
-    with cols[k % 4]:
-        if sym in idx.columns and idx[sym].dropna().size > 1:
-            s = idx[sym].dropna()
-            ch = pct(s.iloc[-1], s.iloc[-2])
-            st.metric(name, f"{s.iloc[-1]:,.2f}", f"{ch:+.2f}%",
-                      delta_color="inverse" if sym == "^INDIAVIX" else "normal")
-            st.plotly_chart(sparkline(s, s.iloc[-1] >= s.iloc[0]), width="stretch",
-                            config={"displayModeBar": False}, key=f"spark_{sym}")
-        else:
-            st.metric(name, "—")
+nse_on = market_open("Asia/Kolkata", time(9, 15), time(15, 30))
+us_on = market_open("America/New_York", time(9, 30), time(16, 0))
+ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b, %I:%M %p IST")
+html_block(
+    "<div class='hero'><div class='beam'></div>"
+    "<div class='chips'>"
+    f"<span class='chip'><span class='dot {'on' if nse_on else ''}'></span>NSE {'open' if nse_on else 'closed'}</span>"
+    f"<span class='chip'><span class='dot {'on' if us_on else ''}'></span>NYSE · Nasdaq {'open' if us_on else 'closed'}</span>"
+    f"<span class='chip'>{ist_now}</span></div>"
+    "<h1>Find the stocks<br>that are taking off</h1>"
+    "<p>Live India and US markets in one place. Screen by revenue growth, earnings growth and momentum, "
+    "then read the news behind the move.</p></div>"
+)
 
-tab_screen, tab_stock, tab_news = st.tabs(["🔍 Screener", "📊 Stock detail", "📰 Market news"])
+idx = load_prices(tuple(INDICES.values()), period="1mo")
+cards = []
+for k, (name, sym) in enumerate(INDICES.items()):
+    if sym in idx.columns and idx[sym].dropna().size > 1:
+        s = idx[sym].dropna()
+        ch = pct(s.iloc[-1], s.iloc[-2])
+        val = f"₹{s.iloc[-1]:,.2f}" if sym == "INR=X" else f"{s.iloc[-1]:,.2f}"
+        cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
+                     f"{pill(ch, invert=sym == '^INDIAVIX')}</div><div class='idx-val'>{val}</div>{spark_svg(s, k)}</div>")
+    else:
+        cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
+                     f"{pill(None)}</div><div class='idx-val'>—</div></div>")
+html_block("<div class='idx-grid'>" + "".join(cards) + "</div>")
+
+tab_screen, tab_stock, tab_news = st.tabs(["Screener", "Stock detail", "Market news"])
 
 # --------------------------------------------------------------------------------------
 # Screener
@@ -303,18 +473,24 @@ with tab_screen:
         m &= df["From 52W high %"] >= -15
     res = df[m]
 
-    a, b, c, d = st.columns(4)
-    a.metric("Stocks matching", f"{len(res)} / {len(df)}")
-    a2 = res["1Y %"].median() if len(res) else np.nan
-    b.metric("Median 1Y return", f"{a2:.0f}%" if not np.isnan(a2) else "—")
-    c.metric("Median revenue growth", f"{res['Rev growth %'].median():.0f}%" if res["Rev growth %"].notna().any() else "—")
-    top = res.iloc[0] if len(res) else None
-    d.metric("Top growth score", f"{top['Ticker']}" if top is not None else "—",
-             f"{top['Growth score']:.0f}/100" if top is not None else None, delta_color="off")
+    def med(c):
+        return f"{res[c].median():.0f}%" if len(res) and res[c].notna().any() else "—"
 
-    show = res.drop(columns=["_yf", "Above 50DMA"])
+    top = res.iloc[0] if len(res) else None
+    kpis = [
+        ("Stocks matching", f"{len(res)}", f"of {len(df)} screened · {esc(preset_name[2:])}"),
+        ("Median 1-year return", med("1Y %"), "of matching stocks"),
+        ("Median revenue growth", med("Rev growth %"), "year over year"),
+        ("Top growth score", esc(top["Ticker"]) if top is not None else "—",
+         f"{top['Growth score']:.0f} / 100 · {esc(top['Name'])}" if top is not None else ""),
+    ]
+    html_block("<div class='kpi-grid'>" + "".join(
+        f"<div class='glass kpi'><div class='l'>{l}</div><div class='v'>{v}</div><div class='s'>{s}</div></div>"
+        for l, v, s in kpis) + "</div>")
+
+    show = res.drop(columns=["_yf"])
     st.dataframe(
-        show, width="stretch", hide_index=True, height=560,
+        show, width="stretch", hide_index=True, height=min(600, 38 + 35 * max(len(show), 1)),
         column_config={
             "Growth score": st.column_config.ProgressColumn("Growth score", min_value=0, max_value=100, format="%d"),
             "Price": st.column_config.NumberColumn(format="%.2f"),
@@ -328,24 +504,31 @@ with tab_screen:
                       "1Y %", "Rev growth %", "EPS growth %", "P/E", "ROE %", "Net margin %", "Mkt cap (bn)",
                       "From 52W high %", "Above 200DMA"],
     )
-    st.download_button("⬇️ Download results (CSV)", show.to_csv(index=False).encode(), "screener_results.csv",
-                       "text/csv")
-    st.caption("Growth score = percentile blend of revenue growth (30%), earnings growth (30%), 1Y return (20%) "
-               "and 6M return (20%) within the loaded universe. Click a column header to sort.")
+    c1, c2 = st.columns([1, 3])
+    with c1:
+        st.download_button("Download results (CSV)", show.to_csv(index=False).encode(), "screener_results.csv",
+                           "text/csv", width="stretch")
+    with c2:
+        st.caption("Growth score = percentile blend of revenue growth (30%), earnings growth (30%), 1Y return (20%) "
+                   "and 6M return (20%) within the loaded universe. Click a column header to sort.")
 
     if len(res):
-        st.subheader("Growth vs momentum")
         plot = res.dropna(subset=["Rev growth %"])
         if len(plot):
+            html_block("<div class='sec'>Growth vs momentum</div>"
+                       "<div class='sub'>Top-right = growing fast and rewarded by the market. Bigger dot = higher growth score.</div>")
             fig = go.Figure()
-            for mk, col in [("India", "#f97316"), ("US", "#2563eb")]:
+            for mk, col in [("India", "#e879f9"), ("US", INDIGO)]:
                 q = plot[plot["Market"] == mk]
-                fig.add_trace(go.Scatter(x=q["Rev growth %"], y=q["1Y %"], mode="markers+text", name=mk,
-                                         text=q["Ticker"], textposition="top center", textfont_size=10,
-                                         marker=dict(size=10 + q["Growth score"] / 8, color=col, opacity=.75)))
-            fig.update_layout(height=460, xaxis_title="Revenue growth YoY %", yaxis_title="1-year return %",
-                              margin=dict(l=10, r=10, t=10, b=10), legend_orientation="h")
-            st.plotly_chart(fig, width="stretch")
+                fig.add_trace(go.Scatter(
+                    x=q["Rev growth %"], y=q["1Y %"], mode="markers+text", name=mk, text=q["Ticker"],
+                    textposition="top center", textfont=dict(size=10, color="#d8ccff"),
+                    marker=dict(size=10 + q["Growth score"] / 6, color=col, opacity=.8,
+                                line=dict(width=1.5, color="rgba(255,255,255,.35)")),
+                    hovertemplate="<b>%{text}</b><br>Revenue growth %{x:.1f}%<br>1Y return %{y:.1f}%<extra></extra>"))
+            fig.update_xaxes(title="Revenue growth, year over year (%)")
+            fig.update_yaxes(title="1-year return (%)")
+            st.plotly_chart(style_fig(fig, 470), width="stretch", config={"displayModeBar": False})
 
 # --------------------------------------------------------------------------------------
 # Stock detail
@@ -353,37 +536,47 @@ with tab_screen:
 with tab_stock:
     opts = res["_yf"].tolist() if len(res) else df["_yf"].tolist()
     label = {r["_yf"]: f"{r['Ticker']} — {r['Name']}" for _, r in df.iterrows()}
-    pick = st.selectbox("Choose a stock (from your filtered list)", opts, format_func=lambda t: label.get(t, t))
-    if pick:
+    a, b = st.columns([2, 1])
+    with a:
+        pick = st.selectbox("Choose a stock (from your filtered list)", opts, format_func=lambda t: label.get(t, t))
+    with b:
         period = st.radio("Range", ["1mo", "6mo", "1y", "2y", "5y"], index=2, horizontal=True)
+    if pick:
         h = yf.Ticker(pick).history(period=period, auto_adjust=True)
         row = df[df["_yf"] == pick].iloc[0]
         left, right = st.columns([2.2, 1])
         with left:
             if not h.empty:
-                fig = go.Figure(go.Candlestick(x=h.index, open=h["Open"], high=h["High"], low=h["Low"],
-                                               close=h["Close"], name="Price"))
-                for w, colr in [(50, "#f59e0b"), (200, "#8b5cf6")]:
+                fig = go.Figure(go.Candlestick(
+                    x=h.index, open=h["Open"], high=h["High"], low=h["Low"], close=h["Close"], name="Price",
+                    increasing=dict(line=dict(color=UP), fillcolor="rgba(52,211,153,.55)"),
+                    decreasing=dict(line=dict(color=DOWN), fillcolor="rgba(251,113,133,.55)")))
+                for w, colr in [(50, "#e879f9"), (200, INDIGO)]:
                     if len(h) > w:
-                        fig.add_trace(go.Scatter(x=h.index, y=h["Close"].rolling(w).mean(), name=f"{w} DMA",
-                                                 line=dict(width=1.5, color=colr)))
-                fig.update_layout(height=480, xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=10, b=10),
-                                  legend_orientation="h")
-                st.plotly_chart(fig, width="stretch")
+                        fig.add_trace(go.Scatter(x=h.index, y=h["Close"].rolling(w).mean(), name=f"{w}-day avg",
+                                                 line=dict(width=2, color=colr)))
+                fig.update_layout(xaxis_rangeslider_visible=False)
+                st.plotly_chart(style_fig(fig, 500), width="stretch", config={"displayModeBar": False})
+            else:
+                st.info("No price history returned for this range.")
         with right:
-            st.markdown(f"### {row['Name']}")
-            st.caption(f"{row['Sector']} · {row['Market']}")
-            st.metric("Price", f"{row['Price']:,.2f} {row['Cur']}", f"{row['1D %']:+.2f}% today")
-            fmt = lambda v, s="%": "—" if pd.isna(v) else f"{v:,.1f}{s}"
-            st.table(pd.DataFrame({
-                "Metric": ["Growth score", "Revenue growth", "Earnings growth", "1Y return", "6M return",
-                           "P/E", "ROE", "Net margin", "From 52W high"],
-                "Value": [f"{row['Growth score']:.0f}/100", fmt(row["Rev growth %"]), fmt(row["EPS growth %"]),
-                          fmt(row["1Y %"]), fmt(row["6M %"]), fmt(row["P/E"], ""), fmt(row["ROE %"]),
-                          fmt(row["Net margin %"]), fmt(row["From 52W high %"])],
-            }).set_index("Metric"))
-        st.subheader(f"Latest news · {row['Ticker']}")
-        show_news(load_news((pick,), per=15), limit=15, show_ticker=False)
+            def fmt(v, s="%"):
+                return "—" if pd.isna(v) else f"{v:,.1f}{s}"
+            rows = [("Growth score", f"{row['Growth score']:.0f} / 100"), ("Revenue growth", fmt(row["Rev growth %"])),
+                    ("Earnings growth", fmt(row["EPS growth %"])), ("1-year return", fmt(row["1Y %"])),
+                    ("6-month return", fmt(row["6M %"])), ("P/E", fmt(row["P/E"], "")), ("ROE", fmt(row["ROE %"])),
+                    ("Net margin", fmt(row["Net margin %"])), ("From 52-week high", fmt(row["From 52W high %"])),
+                    ("Trend", "Above 200-day avg" if row["Above 200DMA"] else "Below 200-day avg")]
+            html_block(
+                f"<div class='glass stats'><h3>{esc(row['Name'])}</h3>"
+                f"<div class='meta'>{esc(row['Ticker'])} · {esc(row['Sector'])} · {esc(row['Market'])}</div>"
+                f"<div style='display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px'>"
+                f"<span class='price'>{row['Price']:,.2f}</span><span style='color:#a59cc4'>{esc(row['Cur'])}</span>"
+                f"{pill(row['1D %'])}</div>"
+                + "".join(f"<div class='row'><span>{k}</span><span>{esc(v)}</span></div>" for k, v in rows)
+                + "</div>")
+        html_block(f"<div class='sec'>Latest news · {esc(row['Ticker'])}</div>")
+        html_block(news_html(load_news((pick,), per=15), limit=12, show_ticker=False))
 
 # --------------------------------------------------------------------------------------
 # Market news
@@ -391,11 +584,13 @@ with tab_stock:
 with tab_news:
     c1, c2 = st.columns(2)
     with c1:
-        st.subheader("🇮🇳 India — Nifty, Sensex & top stocks")
-        show_news(load_news(("^NSEI", "^BSESN", "RELIANCE.NS", "HDFCBANK.NS", "INFY.NS", "TCS.NS")), 20)
+        html_block("<div class='sec'>India</div><div class='sub'>Nifty, Sensex and the biggest names</div>")
+        html_block(news_html(load_news(("^NSEI", "^BSESN", "RELIANCE.NS", "HDFCBANK.NS", "INFY.NS", "TCS.NS")), 15))
     with c2:
-        st.subheader("🇺🇸 US — Dow, S&P 500, Nasdaq")
-        show_news(load_news(("^DJI", "^GSPC", "^IXIC", "NVDA", "AAPL", "MSFT")), 20)
+        html_block("<div class='sec'>United States</div><div class='sub'>Dow Jones, S&amp;P 500, Nasdaq and mega caps</div>")
+        html_block(news_html(load_news(("^DJI", "^GSPC", "^IXIC", "NVDA", "AAPL", "MSFT")), 15))
     if len(res):
-        st.subheader("News on your top-10 screened stocks")
-        show_news(load_news(tuple(res["_yf"].head(10)), per=4), 30)
+        html_block("<div class='sec'>Your top-10 screened stocks</div>")
+        html_block(news_html(load_news(tuple(res["_yf"].head(10)), per=4), 24))
+
+html_block("<div class='foot'>Data from Yahoo Finance · for research, not investment advice</div>")
