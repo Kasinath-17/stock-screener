@@ -27,9 +27,9 @@ UP, DOWN, VIOLET, INDIGO, MUTE = "#34d399", "#fb7185", "#8b5cf6", "#818cf8", "#a
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,300&display=swap');
 :root{--bg:#06040b;--ink:#efeaff;--mute:#a59cc4;--line:rgba(167,139,250,.18);--line2:rgba(167,139,250,.35);--violet:#8b5cf6;--up:#34d399;--down:#fb7185}
-html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:'Inter',system-ui,sans-serif}
+html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:'Literata',Georgia,serif;font-weight:300}
 .stApp{background:
  radial-gradient(900px 520px at 50% -8%,rgba(139,92,246,.42),transparent 62%),
  radial-gradient(700px 480px at 102% 28%,rgba(168,85,247,.14),transparent 60%),
@@ -39,7 +39,7 @@ html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,selec
  background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%)}
 header[data-testid="stHeader"]{background:transparent}
 .block-container{padding-top:2.2rem;max-width:1320px}
-h1,h2,h3,h4{font-family:'Outfit',sans-serif!important;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!important;letter-spacing:-.01em}
 
 /* glass card */
 .glass{position:relative;border-radius:20px;border:1px solid var(--line);
@@ -59,7 +59,7 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif!important;letter-spacing:-.01em}
 .dot.on{background:var(--up);box-shadow:0 0 10px var(--up);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
-.hero h1{position:relative;font-family:'Outfit',sans-serif;font-weight:600;font-size:clamp(34px,5vw,58px);line-height:1.04;margin:18px 0 12px;padding:0;
+.hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.04;margin:18px 0 12px;padding:0;
  background:linear-gradient(180deg,#ffffff 30%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{position:relative;color:var(--mute);font-size:16.5px;max-width:620px;margin:0 auto}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
@@ -70,9 +70,9 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif!important;letter-spacing:-.01em}
 .idx{padding:16px 18px 10px}
 .idx-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .idx-name{color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.idx-val{font-family:'Outfit',sans-serif;font-size:clamp(20px,2.2vw,27px);font-weight:500;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
+.idx-val{font-family:'Literata',Georgia,serif;font-size:clamp(20px,2.2vw,27px);font-weight:300;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
 .idx svg{display:block;width:100%;height:46px}
-.pill{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
 .pill.up{color:var(--up);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28)}
 .pill.down{color:var(--down);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.28)}
 .pill.flat{color:var(--mute);background:rgba(165,156,196,.1);border:1px solid var(--line)}
@@ -82,39 +82,39 @@ h1,h2,h3,h4{font-family:'Outfit',sans-serif!important;letter-spacing:-.01em}
 @media (max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{padding:16px 18px}
 .kpi .l{color:var(--mute);font-size:13px}
-.kpi .v{font-family:'Outfit',sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-family:'Literata',Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-weight:300;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{color:#c4b5fd;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.sec{font-family:'Outfit',sans-serif;font-size:22px;font-weight:600;color:var(--ink);margin:22px 0 10px}
+.sec{font-family:'Literata',Georgia,serif;font-size:24px;font-weight:300;color:var(--ink);margin:22px 0 10px}
 .sub{color:var(--mute);font-size:13.5px;margin:-4px 0 12px}
 
 /* news */
 .news{display:flex;flex-direction:column;gap:10px}
 .nitem{padding:14px 16px;border-radius:16px}
-.nitem a{color:var(--ink)!important;text-decoration:none;font-weight:500;font-size:15px;line-height:1.4}
+.nitem a{color:var(--ink)!important;text-decoration:none;font-weight:400;font-size:15.5px;line-height:1.4}
 .nitem a:hover{color:#d8ccff!important}
 .nmeta{display:flex;gap:8px;align-items:center;margin-top:7px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:600;color:#e9d5ff;padding:2px 8px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--line2)}
+.tag{font-size:11.5px;font-weight:500;color:#e9d5ff;padding:2px 8px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--line2)}
 
 /* stat list in detail panel */
 .stats{padding:18px 20px}
-.stats h3{margin:0 0 2px;font-size:22px;color:var(--ink);padding:0}
+.stats h3{margin:0 0 2px;font-size:22px;font-weight:300!important;color:var(--ink);padding:0}
 .stats .meta{color:var(--mute);font-size:13px;margin-bottom:12px}
-.stats .price{font-family:'Outfit',sans-serif;font-size:32px;font-weight:600;color:var(--ink)}
+.stats .price{font-family:'Literata',Georgia,serif;font-size:32px;font-weight:300;color:var(--ink)}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(167,139,250,.12);font-size:14.5px}
 .row span:first-child{color:var(--mute)}
-.row span:last-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.row span:last-child{color:var(--ink);font-weight:400;white-space:nowrap}
 
 /* streamlit widgets */
 [data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(24,14,46,.92),rgba(8,5,16,.96));border-right:1px solid var(--line)}
 .stTabs [role="tablist"]{gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line)!important;background:rgba(20,12,38,.65);width:fit-content;max-width:100%;overflow-x:auto;box-shadow:none}
 .stTabs [role="tablist"]::after,.stTabs [role="tablist"]::before{display:none}
 .stTabs [role="tab"]{height:40px;padding:0 20px;border-radius:999px!important;background:transparent!important;color:var(--mute);display:flex;align-items:center;border:0!important}
-.stTabs [role="tab"] p{font-size:15px;font-weight:500;margin:0}
+.stTabs [role="tab"] p{font-size:15px;font-weight:400;margin:0}
 .stTabs [role="tab"]:hover{color:#fff}
 .stTabs [role="tab"][aria-selected="true"]{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:#fff!important;box-shadow:0 0 22px rgba(168,85,247,.55)}
 .stTabs .react-aria-SelectionIndicator,.stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none!important}
-.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(196,181,253,.45);color:#fff;font-weight:500;
+.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(196,181,253,.45);color:#fff;font-weight:400;
  background:linear-gradient(135deg,#6d28d9,#a855f7);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 10px 28px -10px rgba(168,85,247,.8);min-height:44px}
 .stButton>button:hover,.stDownloadButton>button:hover{filter:brightness(1.12);border-color:#e9d5ff;color:#fff}
 [data-baseweb="tag"]{background:rgba(139,92,246,.28)!important;border:1px solid var(--line2)}
@@ -174,9 +174,21 @@ PRESETS = {
 # --------------------------------------------------------------------------------------
 # Data
 # --------------------------------------------------------------------------------------
-@st.cache_data(ttl=300, show_spinner=False)
+INDEX_EVERY, STOCK_EVERY = 15, 60  # live refresh, seconds
+
+
+@st.cache_data(ttl=STOCK_EVERY - 5, show_spinner=False)
 def load_prices(tickers: tuple[str, ...], period: str = "1y") -> pd.DataFrame:
-    """Daily closes, one column per ticker."""
+    return _closes(tickers, period)
+
+
+@st.cache_data(ttl=INDEX_EVERY - 3, show_spinner=False)
+def load_index_prices(tickers: tuple[str, ...]) -> pd.DataFrame:
+    return _closes(tickers, "1mo")
+
+
+def _closes(tickers: tuple[str, ...], period: str) -> pd.DataFrame:
+    """Daily closes, one column per ticker. Today's bar = the current live price."""
     raw = yf.download(list(tickers), period=period, interval="1d", auto_adjust=True,
                       progress=False, group_by="column", threads=True)
     if raw.empty:
@@ -187,6 +199,14 @@ def load_prices(tickers: tuple[str, ...], period: str = "1y") -> pd.DataFrame:
     if close.shape[1] == 1 and len(tickers) == 1:
         close.columns = list(tickers)
     return close.dropna(how="all")
+
+
+@st.cache_data(ttl=STOCK_EVERY - 5, show_spinner=False)
+def load_history(t: str, period: str) -> pd.DataFrame:
+    try:
+        return yf.Ticker(t).history(period=period, auto_adjust=True)
+    except Exception:
+        return pd.DataFrame()
 
 
 def _info(t: str) -> dict:
@@ -340,9 +360,9 @@ def style_fig(fig: go.Figure, h: int) -> go.Figure:
     grid = "rgba(167,139,250,.09)"
     fig.update_layout(
         height=h, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family="Inter, sans-serif", color=MUTE, size=12),
+        font=dict(family="Literata, Georgia, serif", color=MUTE, size=12),
         margin=dict(l=8, r=8, t=30, b=8), legend=dict(orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)"),
-        hoverlabel=dict(bgcolor="#140c26", bordercolor=VIOLET, font=dict(color="#efeaff", family="Inter")),
+        hoverlabel=dict(bgcolor="#140c26", bordercolor=VIOLET, font=dict(color="#efeaff", family="Literata")),
         xaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
         yaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
     )
@@ -403,10 +423,13 @@ with st.sidebar.expander("Fine-tune", expanded=True):
                                help="Some stocks (esp. banks) don't report revenue/EPS growth on Yahoo.")
 markets = st.sidebar.multiselect("Market", ["India", "US"], default=["India", "US"])
 
-if st.sidebar.button("Refresh data", width="stretch"):
+live = st.sidebar.toggle("Live updates", True,
+                         help=f"Indices refresh every {INDEX_EVERY} s and stock prices every {STOCK_EVERY} s, automatically.")
+if st.sidebar.button("Refresh everything now", width="stretch"):
     st.cache_data.clear()
-st.sidebar.caption("Data: Yahoo Finance via yfinance. Prices refresh every 5 min, fundamentals hourly. "
-                   "Indian quotes can be delayed ~15 min. Not investment advice.")
+st.sidebar.caption(f"Data: Yahoo Finance via yfinance. Live mode refreshes indices every {INDEX_EVERY} s and stock "
+                   f"prices every {STOCK_EVERY} s; fundamentals hourly. Exchange feeds can lag a few minutes "
+                   "(NSE quotes up to ~15 min). Not investment advice.")
 
 tickers = [t for u in chosen for t in UNIVERSES[u]]
 tickers += [t.strip().upper() for t in extra.split(",") if t.strip()]
@@ -415,48 +438,49 @@ tickers = list(dict.fromkeys(tickers))
 # --------------------------------------------------------------------------------------
 # Hero + index cards
 # --------------------------------------------------------------------------------------
-nse_on = market_open("Asia/Kolkata", time(9, 15), time(15, 30))
-us_on = market_open("America/New_York", time(9, 30), time(16, 0))
-ist_now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b, %I:%M %p IST")
-html_block(
-    "<div class='hero'><div class='beam'></div>"
-    "<div class='chips'>"
-    f"<span class='chip'><span class='dot {'on' if nse_on else ''}'></span>NSE {'open' if nse_on else 'closed'}</span>"
-    f"<span class='chip'><span class='dot {'on' if us_on else ''}'></span>NYSE · Nasdaq {'open' if us_on else 'closed'}</span>"
-    f"<span class='chip'>{ist_now}</span></div>"
-    "<h1>Find the stocks<br>that are taking off</h1>"
-    "<p>Live India and US markets in one place. Screen by revenue growth, earnings growth and momentum, "
-    "then read the news behind the move.</p></div>"
-)
+def now_ist(fmt="%I:%M:%S %p"):
+    return datetime.now(ZoneInfo("Asia/Kolkata")).strftime(fmt)
 
-idx = load_prices(tuple(INDICES.values()), period="1mo")
-cards = []
-for k, (name, sym) in enumerate(INDICES.items()):
-    if sym in idx.columns and idx[sym].dropna().size > 1:
-        s = idx[sym].dropna()
-        ch = pct(s.iloc[-1], s.iloc[-2])
-        val = f"₹{s.iloc[-1]:,.2f}" if sym == "INR=X" else f"{s.iloc[-1]:,.2f}"
-        cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
-                     f"{pill(ch, invert=sym == '^INDIAVIX')}</div><div class='idx-val'>{val}</div>{spark_svg(s, k)}</div>")
-    else:
-        cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
-                     f"{pill(None)}</div><div class='idx-val'>—</div></div>")
-html_block("<div class='idx-grid'>" + "".join(cards) + "</div>")
 
-tab_screen, tab_stock, tab_news = st.tabs(["Screener", "Stock detail", "Market news"])
+@st.fragment(run_every=INDEX_EVERY if live else None)
+def hero_and_indices():
+    nse_on = market_open("Asia/Kolkata", time(9, 15), time(15, 30))
+    us_on = market_open("America/New_York", time(9, 30), time(16, 0))
+    live_chip = (f"<span class='chip'><span class='dot on'></span>Live · updated {now_ist()} IST</span>" if live
+                 else f"<span class='chip'><span class='dot'></span>Paused · {now_ist()} IST</span>")
+    html_block(
+        "<div class='hero'><div class='beam'></div>"
+        "<div class='chips'>"
+        f"<span class='chip'><span class='dot {'on' if nse_on else ''}'></span>NSE {'open' if nse_on else 'closed'}</span>"
+        f"<span class='chip'><span class='dot {'on' if us_on else ''}'></span>NYSE · Nasdaq {'open' if us_on else 'closed'}</span>"
+        f"{live_chip}</div>"
+        "<h1>Find the stocks<br>that are taking off</h1>"
+        "<p>Live India and US markets in one place. Screen by revenue growth, earnings growth and momentum, "
+        "then read the news behind the move.</p></div>"
+    )
+    idx = load_index_prices(tuple(INDICES.values()))
+    cards = []
+    for k, (name, sym) in enumerate(INDICES.items()):
+        if sym in idx.columns and idx[sym].dropna().size > 1:
+            s = idx[sym].dropna()
+            ch = pct(s.iloc[-1], s.iloc[-2])
+            val = f"₹{s.iloc[-1]:,.2f}" if sym == "INR=X" else f"{s.iloc[-1]:,.2f}"
+            cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
+                         f"{pill(ch, invert=sym == '^INDIAVIX')}</div><div class='idx-val'>{val}</div>{spark_svg(s, k)}</div>")
+        else:
+            cards.append(f"<div class='glass idx'><div class='idx-top'><span class='idx-name'>{esc(name)}</span>"
+                         f"{pill(None)}</div><div class='idx-val'>—</div></div>")
+    html_block("<div class='idx-grid'>" + "".join(cards) + "</div>")
 
-# --------------------------------------------------------------------------------------
-# Screener
-# --------------------------------------------------------------------------------------
-with tab_screen:
-    if not tickers:
-        st.warning("Pick at least one universe in the sidebar.")
-        st.stop()
-    with st.spinner(f"Loading {len(tickers)} stocks… (first load takes ~30-60 s, then it's cached)"):
-        df = build_table(tickers)
+
+hero_and_indices()
+
+
+def screen() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Full table + the rows that pass the sidebar filters (prices cached STOCK_EVERY s)."""
+    df = build_table(tickers)
     if df.empty:
-        st.error("Couldn't load data from Yahoo Finance. Check your internet connection and hit Refresh.")
-        st.stop()
+        return df, df
 
     def passes(col, lo):
         ok = df[col] >= lo
@@ -471,7 +495,31 @@ with tab_screen:
         m &= df["Above 200DMA"]
     if near_high:
         m &= df["From 52W high %"] >= -15
-    res = df[m]
+    return df, df[m]
+
+tab_screen, tab_stock, tab_news = st.tabs(["Screener", "Stock detail", "Market news"])
+
+# --------------------------------------------------------------------------------------
+# Screener
+# --------------------------------------------------------------------------------------
+if not tickers:
+    with tab_screen:
+        st.warning("Pick at least one universe in the sidebar.")
+    st.stop()
+with tab_screen:
+    with st.spinner(f"Loading {len(tickers)} stocks… (first load takes ~30-60 s, then it's cached)"):
+        df, res = screen()
+    if df.empty:
+        st.error("Couldn't load data from Yahoo Finance. Check your internet connection and hit Refresh.")
+        st.stop()
+
+
+@st.fragment(run_every=STOCK_EVERY if live else None)
+def screener_view():
+    df, res = screen()
+    if df.empty:
+        st.warning("Yahoo Finance didn't answer this refresh - showing again on the next one.")
+        return
 
     def med(c):
         return f"{res[c].median():.0f}%" if len(res) and res[c].notna().any() else "—"
@@ -487,6 +535,8 @@ with tab_screen:
     html_block("<div class='kpi-grid'>" + "".join(
         f"<div class='glass kpi'><div class='l'>{l}</div><div class='v'>{v}</div><div class='s'>{s}</div></div>"
         for l, v, s in kpis) + "</div>")
+    st.caption(f"{'Live' if live else 'Paused'} · stock prices updated {now_ist()} IST"
+               + (f" · next refresh in {STOCK_EVERY} s" if live else ""))
 
     show = res.drop(columns=["_yf"])
     st.dataframe(
@@ -530,6 +580,10 @@ with tab_screen:
             fig.update_yaxes(title="1-year return (%)")
             st.plotly_chart(style_fig(fig, 470), width="stretch", config={"displayModeBar": False})
 
+
+with tab_screen:
+    screener_view()
+
 # --------------------------------------------------------------------------------------
 # Stock detail
 # --------------------------------------------------------------------------------------
@@ -541,8 +595,12 @@ with tab_stock:
         pick = st.selectbox("Choose a stock (from your filtered list)", opts, format_func=lambda t: label.get(t, t))
     with b:
         period = st.radio("Range", ["1mo", "6mo", "1y", "2y", "5y"], index=2, horizontal=True)
-    if pick:
-        h = yf.Ticker(pick).history(period=period, auto_adjust=True)
+    @st.fragment(run_every=STOCK_EVERY if live else None)
+    def detail(pick, period):
+        df, _ = screen()
+        if df.empty or pick not in set(df["_yf"]):
+            return
+        h = load_history(pick, period)
         row = df[df["_yf"] == pick].iloc[0]
         left, right = st.columns([2.2, 1])
         with left:
@@ -577,6 +635,9 @@ with tab_stock:
                 + "</div>")
         html_block(f"<div class='sec'>Latest news · {esc(row['Ticker'])}</div>")
         html_block(news_html(load_news((pick,), per=15), limit=12, show_ticker=False))
+
+    if pick:
+        detail(pick, period)
 
 # --------------------------------------------------------------------------------------
 # Market news
