@@ -1,9 +1,9 @@
 [theme]
 base = "dark"
-primaryColor = "#8b5cf6"
-backgroundColor = "#06040b"
-secondaryBackgroundColor = "#140c26"
-textColor = "#efeaff"
+primaryColor = "#a99ee6"
+backgroundColor = "#09090b"
+secondaryBackgroundColor = "#141418"
+textColor = "#ecebf0"
 font = "Literata:https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,200..600&display=swap"
 headingFontWeights = 300
 

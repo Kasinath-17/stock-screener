@@ -23,59 +23,57 @@ st.set_page_config(page_title="Pulse · India + US Stock Screener", page_icon="�
 # --------------------------------------------------------------------------------------
 # Look & feel - futuristic dark: black ground, purple light beam, frosted-glass cards
 # --------------------------------------------------------------------------------------
-UP, DOWN, VIOLET, INDIGO, MUTE = "#34d399", "#fb7185", "#8b5cf6", "#818cf8", "#a59cc4"
+UP, DOWN, VIOLET, INDIGO, MUTE = "#6fcfa6", "#e88a97", "#a99ee6", "#a99ee6", "#8f8b99"
+CHAMPAGNE = "#d9c9a3"
 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..600;1,7..72,300&display=swap');
-:root{--bg:#06040b;--ink:#efeaff;--mute:#a59cc4;--line:rgba(167,139,250,.18);--line2:rgba(167,139,250,.35);--violet:#8b5cf6;--up:#34d399;--down:#fb7185}
+:root{--bg:#09090b;--ink:#ecebf0;--mute:#8f8b99;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--accent:#a99ee6;--up:#6fcfa6;--down:#e88a97}
 html,body,.stApp,[data-testid="stMarkdownContainer"],button,input,textarea,select{font-family:'Literata',Georgia,serif;font-weight:300}
-.stApp{background:
- radial-gradient(900px 520px at 50% -8%,rgba(139,92,246,.42),transparent 62%),
- radial-gradient(700px 480px at 102% 28%,rgba(168,85,247,.14),transparent 60%),
- radial-gradient(700px 520px at -4% 72%,rgba(91,33,182,.18),transparent 60%),#06040b}
+.stApp{background:radial-gradient(1000px 460px at 50% -12%,rgba(140,120,220,.16),transparent 65%),#09090b}
 .stApp::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:linear-gradient(rgba(167,139,250,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.06) 1px,transparent 1px);
- background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 0%,transparent 75%)}
+ background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+ background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 65% 45% at 50% 0%,#000 0%,transparent 80%);mask-image:radial-gradient(ellipse 65% 45% at 50% 0%,#000 0%,transparent 80%)}
 header[data-testid="stHeader"]{background:transparent}
 .block-container{padding-top:2.2rem;max-width:1320px}
 h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!important;letter-spacing:-.01em}
 
-/* glass card */
-.glass{position:relative;border-radius:20px;border:1px solid var(--line);
- background:linear-gradient(165deg,rgba(139,92,246,.16) 0%,rgba(24,14,46,.62) 42%,rgba(9,6,18,.78) 100%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px -28px rgba(124,58,237,.55);
- backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden}
-.glass::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
- background:linear-gradient(90deg,transparent,rgba(196,181,253,.9),transparent)}
+/* glass card - neutral graphite */
+.glass{position:relative;border-radius:18px;border:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.015) 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -32px rgba(0,0,0,.9);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.glass::before{content:"";position:absolute;left:18%;right:18%;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
 
 /* hero */
-.hero{position:relative;text-align:center;padding:26px 12px 30px}
-.hero .beam{position:absolute;left:50%;top:-70px;width:min(560px,90%);height:260px;transform:translateX(-50%);
- background:radial-gradient(ellipse at 50% 0%,rgba(192,132,252,.55),rgba(139,92,246,.18) 45%,transparent 72%);filter:blur(10px);pointer-events:none}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--ink);
- border:1px solid var(--line2);background:rgba(20,12,38,.7);backdrop-filter:blur(10px)}
-.dot{width:8px;height:8px;border-radius:50%;background:#6b6488;display:inline-block}
-.dot.on{background:var(--up);box-shadow:0 0 10px var(--up);animation:pulse 2s infinite}
+.hero{position:relative;text-align:center;padding:30px 12px 34px}
+.hero .beam{position:absolute;left:50%;top:-80px;width:min(520px,90%);height:240px;transform:translateX(-50%);
+ background:radial-gradient(ellipse at 50% 0%,rgba(190,180,235,.22),rgba(140,120,220,.06) 50%,transparent 75%);filter:blur(12px);pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13px;color:#cfccd6;
+ border:1px solid var(--line2);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.dot{width:7px;height:7px;border-radius:50%;background:#55525e;display:inline-block}
+.dot.on{background:var(--up);box-shadow:0 0 8px rgba(111,207,166,.7);animation:pulse 2.4s infinite}
 @keyframes pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
-.hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.04;margin:18px 0 12px;padding:0;
- background:linear-gradient(180deg,#ffffff 30%,#c4b5fd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{position:relative;font-family:'Literata',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,58px);line-height:1.06;margin:20px 0 14px;padding:0;
+ background:linear-gradient(180deg,#ffffff 35%,#b9b5c4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{position:relative;color:var(--mute);font-size:16.5px;max-width:620px;margin:0 auto}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
 
 /* index cards */
-.idx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+.idx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 28px}
 @media (max-width:900px){.idx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .idx{padding:16px 18px 10px}
 .idx-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .idx-name{color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .idx-val{font-family:'Literata',Georgia,serif;font-size:clamp(20px,2.2vw,27px);font-weight:300;color:var(--ink);margin:6px 0 2px;white-space:nowrap}
-.idx svg{display:block;width:100%;height:46px}
-.pill{font-size:12.5px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.pill.up{color:var(--up);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.28)}
-.pill.down{color:var(--down);background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.28)}
-.pill.flat{color:var(--mute);background:rgba(165,156,196,.1);border:1px solid var(--line)}
+.idx svg{display:block;width:100%;height:44px}
+.pill{font-size:12.5px;font-weight:400;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.up{color:var(--up);background:rgba(111,207,166,.08);border:1px solid rgba(111,207,166,.22)}
+.pill.down{color:var(--down);background:rgba(232,138,151,.08);border:1px solid rgba(232,138,151,.22)}
+.pill.flat{color:var(--mute);background:rgba(255,255,255,.04);border:1px solid var(--line)}
 
 /* kpis */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:4px 0 18px}
@@ -83,46 +81,50 @@ h1,h2,h3,h4{font-family:'Literata',Georgia,serif!important;font-weight:300!impor
 .kpi{padding:16px 18px}
 .kpi .l{color:var(--mute);font-size:13px}
 .kpi .v{font-family:'Literata',Georgia,serif;font-size:clamp(22px,2.4vw,30px);font-weight:300;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .s{color:#c4b5fd;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{color:var(--mute);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.sec{font-family:'Literata',Georgia,serif;font-size:24px;font-weight:300;color:var(--ink);margin:22px 0 10px}
+.sec{font-family:'Literata',Georgia,serif;font-size:24px;font-weight:300;color:var(--ink);margin:26px 0 10px}
 .sub{color:var(--mute);font-size:13.5px;margin:-4px 0 12px}
 
 /* news */
 .news{display:flex;flex-direction:column;gap:10px}
-.nitem{padding:14px 16px;border-radius:16px}
-.nitem a{color:var(--ink)!important;text-decoration:none;font-weight:400;font-size:15.5px;line-height:1.4}
-.nitem a:hover{color:#d8ccff!important}
+.nitem{padding:14px 16px;border-radius:14px}
+.nitem a{color:var(--ink)!important;text-decoration:none;font-weight:400;font-size:15.5px;line-height:1.45}
+.nitem a:hover{color:#ffffff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
 .nmeta{display:flex;gap:8px;align-items:center;margin-top:7px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
-.tag{font-size:11.5px;font-weight:500;color:#e9d5ff;padding:2px 8px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--line2)}
+.tag{font-size:11.5px;font-weight:400;color:#d4d1dc;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
 
 /* stat list in detail panel */
 .stats{padding:18px 20px}
 .stats h3{margin:0 0 2px;font-size:22px;font-weight:300!important;color:var(--ink);padding:0}
 .stats .meta{color:var(--mute);font-size:13px;margin-bottom:12px}
 .stats .price{font-family:'Literata',Georgia,serif;font-size:32px;font-weight:300;color:var(--ink)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(167,139,250,.12);font-size:14.5px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14.5px}
 .row span:first-child{color:var(--mute)}
 .row span:last-child{color:var(--ink);font-weight:400;white-space:nowrap}
 
 /* streamlit widgets */
-[data-testid="stSidebar"]{background:linear-gradient(180deg,rgba(24,14,46,.92),rgba(8,5,16,.96));border-right:1px solid var(--line)}
-.stTabs [role="tablist"]{gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line)!important;background:rgba(20,12,38,.65);width:fit-content;max-width:100%;overflow-x:auto;box-shadow:none}
+[data-testid="stSidebar"]{background:#0c0c0f;border-right:1px solid var(--line)}
+.stTabs [role="tablist"]{gap:4px;padding:5px;border-radius:999px;border:1px solid var(--line)!important;background:rgba(255,255,255,.03);width:fit-content;max-width:100%;overflow-x:auto;box-shadow:none}
 .stTabs [role="tablist"]::after,.stTabs [role="tablist"]::before{display:none}
-.stTabs [role="tab"]{height:40px;padding:0 20px;border-radius:999px!important;background:transparent!important;color:var(--mute);display:flex;align-items:center;border:0!important}
+.stTabs [role="tab"]{height:38px;padding:0 20px;border-radius:999px!important;background:transparent!important;color:var(--mute);display:flex;align-items:center;border:0!important}
 .stTabs [role="tab"] p{font-size:15px;font-weight:400;margin:0}
 .stTabs [role="tab"]:hover{color:#fff}
-.stTabs [role="tab"][aria-selected="true"]{background:linear-gradient(135deg,#7c3aed,#a855f7)!important;color:#fff!important;box-shadow:0 0 22px rgba(168,85,247,.55)}
+.stTabs [role="tab"][aria-selected="true"]{background:#ecebf0!important;color:#0b0b0e!important}
+.stTabs [role="tab"][aria-selected="true"] p{color:#0b0b0e}
 .stTabs .react-aria-SelectionIndicator,.stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none!important}
-.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(196,181,253,.45);color:#fff;font-weight:400;
- background:linear-gradient(135deg,#6d28d9,#a855f7);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 10px 28px -10px rgba(168,85,247,.8);min-height:44px}
-.stButton>button:hover,.stDownloadButton>button:hover{filter:brightness(1.12);border-color:#e9d5ff;color:#fff}
-[data-baseweb="tag"]{background:rgba(139,92,246,.28)!important;border:1px solid var(--line2)}
-[data-baseweb="select"]>div,[data-baseweb="input"]>div{background:rgba(20,12,38,.75)!important;border-color:var(--line)!important;border-radius:12px!important}
-[data-testid="stExpander"] details{border:1px solid var(--line);border-radius:16px;background:rgba(20,12,38,.45)}
-[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(124,58,237,.6)}
-[data-testid="stPlotlyChart"]{border:1px solid var(--line);border-radius:20px;padding:8px;background:linear-gradient(165deg,rgba(139,92,246,.10),rgba(9,6,18,.6))}
-.foot{color:#6f6790;font-size:12.5px;text-align:center;margin:36px 0 10px}
+.stButton>button,.stDownloadButton>button{border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--ink);font-weight:400;
+ background:rgba(255,255,255,.03);box-shadow:none;min-height:44px}
+.stButton>button:hover,.stDownloadButton>button:hover{background:#ecebf0;color:#0b0b0e;border-color:#ecebf0}
+[data-baseweb="tag"]{background:rgba(255,255,255,.07)!important;border:1px solid var(--line2);color:var(--ink)!important}
+[data-baseweb="tag"] span{color:var(--ink)!important}
+[data-testid="stMultiSelectTagsContainer"] [aria-label="Selected values"]>span{background:rgba(255,255,255,.07)!important;border:1px solid var(--line2)!important;color:var(--ink)!important}
+[data-testid="stMultiSelectTagsContainer"] [aria-label="Selected values"]>span *{color:var(--ink)!important}
+[data-baseweb="select"]>div,[data-baseweb="input"]>div{background:rgba(255,255,255,.03)!important;border-color:var(--line)!important;border-radius:12px!important}
+[data-testid="stExpander"] details{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+[data-testid="stDataFrame"]{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+[data-testid="stPlotlyChart"]{border:1px solid var(--line);border-radius:18px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.foot{color:#5f5c68;font-size:12.5px;text-align:center;margin:36px 0 10px}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -348,21 +350,21 @@ def spark_svg(s: pd.Series, uid) -> str:
     area = f"0,{H} " + line + f" {W},{H}"
     return (f"<svg viewBox='0 0 {W} {H}' preserveAspectRatio='none'>"
             f"<defs><linearGradient id='f{uid}' x1='0' y1='0' x2='0' y2='1'>"
-            f"<stop offset='0' stop-color='#a855f7' stop-opacity='.45'/><stop offset='1' stop-color='#a855f7' stop-opacity='0'/></linearGradient>"
-            f"<linearGradient id='l{uid}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#6366f1'/><stop offset='1' stop-color='#e879f9'/></linearGradient>"
+            f"<stop offset='0' stop-color='#c9c2e8' stop-opacity='.16'/><stop offset='1' stop-color='#c9c2e8' stop-opacity='0'/></linearGradient>"
+            f"<linearGradient id='l{uid}' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#77738a'/><stop offset='1' stop-color='#d9d4f2'/></linearGradient>"
             f"<filter id='g{uid}' x='-10%' y='-50%' width='120%' height='200%'><feGaussianBlur stdDeviation='2.2'/></filter></defs>"
             f"<polygon points='{area}' fill='url(#f{uid})'/>"
-            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='3' opacity='.55' filter='url(#g{uid})' vector-effect='non-scaling-stroke'/>"
-            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='1.8' vector-effect='non-scaling-stroke'/></svg>")
+            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='3' opacity='.25' filter='url(#g{uid})' vector-effect='non-scaling-stroke'/>"
+            f"<polyline points='{line}' fill='none' stroke='url(#l{uid})' stroke-width='1.5' vector-effect='non-scaling-stroke'/></svg>")
 
 
 def style_fig(fig: go.Figure, h: int) -> go.Figure:
-    grid = "rgba(167,139,250,.09)"
+    grid = "rgba(255,255,255,.06)"
     fig.update_layout(
         height=h, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Literata, Georgia, serif", color=MUTE, size=12),
         margin=dict(l=8, r=8, t=30, b=8), legend=dict(orientation="h", y=1.08, x=0, bgcolor="rgba(0,0,0,0)"),
-        hoverlabel=dict(bgcolor="#140c26", bordercolor=VIOLET, font=dict(color="#efeaff", family="Literata")),
+        hoverlabel=dict(bgcolor="#141418", bordercolor="rgba(255,255,255,.25)", font=dict(color="#efeaff", family="Literata")),
         xaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
         yaxis=dict(gridcolor=grid, zeroline=False, linecolor=grid),
     )
@@ -382,7 +384,7 @@ def ago(ts) -> str:
 
 def news_html(items: list[dict], limit=20, show_ticker=True) -> str:
     if not items:
-        return ("<div class='glass nitem'><span style='color:#a59cc4'>No news returned right now - "
+        return ("<div class='glass nitem'><span style='color:#8f8b99'>No news returned right now - "
                 "Yahoo sometimes rate-limits. Try Refresh in a minute.</span></div>")
     out = []
     for n in items[:limit]:
@@ -568,13 +570,13 @@ def screener_view():
             html_block("<div class='sec'>Growth vs momentum</div>"
                        "<div class='sub'>Top-right = growing fast and rewarded by the market. Bigger dot = higher growth score.</div>")
             fig = go.Figure()
-            for mk, col in [("India", "#e879f9"), ("US", INDIGO)]:
+            for mk, col in [("India", CHAMPAGNE), ("US", VIOLET)]:
                 q = plot[plot["Market"] == mk]
                 fig.add_trace(go.Scatter(
                     x=q["Rev growth %"], y=q["1Y %"], mode="markers+text", name=mk, text=q["Ticker"],
-                    textposition="top center", textfont=dict(size=10, color="#d8ccff"),
+                    textposition="top center", textfont=dict(size=10, color="#cfccd6"),
                     marker=dict(size=10 + q["Growth score"] / 6, color=col, opacity=.8,
-                                line=dict(width=1.5, color="rgba(255,255,255,.35)")),
+                                line=dict(width=1, color="rgba(255,255,255,.4)")),
                     hovertemplate="<b>%{text}</b><br>Revenue growth %{x:.1f}%<br>1Y return %{y:.1f}%<extra></extra>"))
             fig.update_xaxes(title="Revenue growth, year over year (%)")
             fig.update_yaxes(title="1-year return (%)")
@@ -607,9 +609,9 @@ with tab_stock:
             if not h.empty:
                 fig = go.Figure(go.Candlestick(
                     x=h.index, open=h["Open"], high=h["High"], low=h["Low"], close=h["Close"], name="Price",
-                    increasing=dict(line=dict(color=UP), fillcolor="rgba(52,211,153,.55)"),
-                    decreasing=dict(line=dict(color=DOWN), fillcolor="rgba(251,113,133,.55)")))
-                for w, colr in [(50, "#e879f9"), (200, INDIGO)]:
+                    increasing=dict(line=dict(color=UP), fillcolor="rgba(111,207,166,.5)"),
+                    decreasing=dict(line=dict(color=DOWN), fillcolor="rgba(232,138,151,.5)")))
+                for w, colr in [(50, CHAMPAGNE), (200, VIOLET)]:
                     if len(h) > w:
                         fig.add_trace(go.Scatter(x=h.index, y=h["Close"].rolling(w).mean(), name=f"{w}-day avg",
                                                  line=dict(width=2, color=colr)))
@@ -629,7 +631,7 @@ with tab_stock:
                 f"<div class='glass stats'><h3>{esc(row['Name'])}</h3>"
                 f"<div class='meta'>{esc(row['Ticker'])} · {esc(row['Sector'])} · {esc(row['Market'])}</div>"
                 f"<div style='display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px'>"
-                f"<span class='price'>{row['Price']:,.2f}</span><span style='color:#a59cc4'>{esc(row['Cur'])}</span>"
+                f"<span class='price'>{row['Price']:,.2f}</span><span style='color:#8f8b99'>{esc(row['Cur'])}</span>"
                 f"{pill(row['1D %'])}</div>"
                 + "".join(f"<div class='row'><span>{k}</span><span>{esc(v)}</span></div>" for k, v in rows)
                 + "</div>")
